@@ -448,5 +448,120 @@ document.addEventListener('DOMContentLoaded', function() {
 });
     </script>
     
+    <!-- 1. Outer Shadow DOM -->
+    <div id="shadow-container">
+        <template shadowrootmode="open">
+
+            <button class="shadow-button">
+                Button under Shadow DOM
+            </button>
+
+            <!-- 2. Nested Shadow DOM -->
+            <div id="nested-shadow-container">
+                <template shadowrootmode="open">
+                    <button class="nested-shadow-button">
+                        Button under Nested Shadow DOM
+                    </button>
+                </template>
+            </div>
+
+        </template>
+    </div>
+
+
+    <!-- 3. Iframe -->
+    <iframe
+        id="test-iframe"
+        title="Test Iframe"
+        srcdoc="
+            <!DOCTYPE html>
+            <html>
+            <body>
+                <button id='iframe-button'>
+                    Button inside Iframe
+                </button>
+            </body>
+            </html>
+        ">
+    </iframe>
+
+
+    <script>
+
+        // =====================================
+        // 1. OUTER SHADOW DOM
+        // =====================================
+
+        // Path to Outer Shadow Root:
+        // document -> #shadow-container -> shadowRoot
+
+        const outerHost = document.querySelector('#shadow-container');
+        const outerShadowRoot = outerHost.shadowRoot;
+
+        // Path to element:
+        // document -> #shadow-container -> shadowRoot -> .shadow-button
+
+        const outerButton = outerShadowRoot.querySelector('.shadow-button');
+
+
+        // =====================================
+        // 2. NESTED SHADOW DOM
+        // =====================================
+
+        // Path to Nested Shadow Root Host:
+        // document -> #shadow-container -> shadowRoot
+        // -> #nested-shadow-container
+
+        const nestedHost = outerShadowRoot.querySelector('#nested-shadow-container');
+
+        // Path to Nested Shadow Root:
+        // document -> #shadow-container -> shadowRoot
+        // -> #nested-shadow-container -> shadowRoot
+
+        const nestedShadowRoot = nestedHost.shadowRoot;
+
+        // Path to element:
+        // document -> #shadow-container -> shadowRoot
+        // -> #nested-shadow-container -> shadowRoot
+        // -> .nested-shadow-button
+
+        const nestedButton = nestedShadowRoot.querySelector('.nested-shadow-button');
+
+
+        // =====================================
+        // 3. IFRAME
+        // =====================================
+
+        // Path to Iframe:
+        // document -> #test-iframe
+
+        const iframe = document.querySelector('#test-iframe');
+
+        // Path to Iframe Document:
+        // document -> #test-iframe -> contentDocument
+
+        const iframeDocument = iframe.contentDocument;
+
+        // Path to element inside Iframe:
+        // document -> #test-iframe -> contentDocument -> #iframe-button
+
+        const iframeButton = iframeDocument.querySelector('#iframe-button');
+
+
+        // =====================================
+        // 4. CONSOLE OUTPUT
+        // =====================================
+
+        console.log('Outer Shadow Root:', outerShadowRoot);
+        console.log('Outer Button:', outerButton);
+
+        console.log('Nested Shadow Root:', nestedShadowRoot);
+        console.log('Nested Button:', nestedButton);
+
+        console.log('Iframe:', iframe);
+        console.log('Iframe Document:', iframeDocument);
+        console.log('Iframe Button:', iframeButton);
+
+    </script>
 </body>
 </html>
